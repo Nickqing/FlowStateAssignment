@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowState｜状态进入</title>
+  <link rel="stylesheet" href="styles.css?v=focus-final" />
+</head>
+<body data-page="onboarding">
+  <div class="noise"></div>
+  <header class="topbar">
+    <div class="brand" aria-label="FlowState">
+      <span class="brand-mark">F</span>
+      <div>
+        <strong>FlowState</strong>
+        <small>动态专注管理系统</small>
+      </div>
+    </div>
+    <nav class="flow-steps" aria-label="当前流程">
+      <span class="active">状态进入</span>
+      <span>今日任务</span>
+      <span>专注中</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero compact-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Adaptive Focus · Gentle Productivity</span>
+        <h1>让今天的任务，先适应你的状态。</h1>
+        <p>FlowState 会结合身份、兴趣与当前精力，推荐更适合当下开始的任务。你不需要每次认真判断，如果不确定，可以交给系统轻量推测。</p>
+      </div>
+      <div class="hero-visual small-visual">
+        <div class="battery-pill"><span></span></div>
+        <div class="soft-orbit"><div class="orb-core">Flow</div></div>
+        <div class="hero-note">温和进入，不强迫打卡</div>
+      </div>
+    </section>
+
+    <section class="workspace page-card">
+      <aside class="panel identity-panel">
+        <span class="section-label">Step 01 · 用户画像</span>
+        <h2>你是谁？</h2>
+        <p class="muted">用于解决新用户还没有任务时的冷启动推荐。</p>
+        <div class="pill-grid" id="roleOptions">
+          <button class="pill active" data-role="大学生">🎓 大学生</button>
+          <button class="pill" data-role="设计师">✦ 设计师</button>
+          <button class="pill" data-role="产品经理">▣ 产品经理</button>
+          <button class="pill" data-role="开发者">⌘ 开发者</button>
+          <button class="pill" data-role="自由职业">☁ 自由职业</button>
+          <button class="pill" data-role="研究生">⌁ 研究生</button>
+        </div>
+        <h3>感兴趣的领域</h3>
+        <div class="tag-row" id="interestOptions">
+          <button class="tag active" data-interest="学习效率">学习效率</button>
+          <button class="tag active" data-interest="笔记整理">笔记整理</button>
+          <button class="tag" data-interest="小网页">小网页</button>
+          <button class="tag" data-interest="纪录片">纪录片</button>
+          <button class="tag" data-interest="考试复习">考试复习</button>
+          <button class="tag" data-interest="创意项目">创意项目</button>
+        </div>
+      </aside>
+
+      <section class="panel energy-panel">
+        <span class="section-label">Step 02 · Mood Check-in</span>
+        <h2>今天你的精力如何？</h2>
+        <div class="energy-choices" id="energyChoices">
+          <button data-energy="low">低</button>
+          <button class="active" data-energy="mid">中</button>
+          <button data-energy="high">高</button>
+          <button data-energy="auto">不确定，让系统判断</button>
+        </div>
+        <div class="energy-meter">
+          <span>Burnt out</span>
+          <div class="meter-track"><div class="meter-dot" id="meterDot"></div><input class="energy-slider" id="energySlider" type="range" min="0" max="100" value="50" aria-label="拖动选择精力值" /></div>
+          <span>Peak</span>
+        </div>
+        <div class="auto-card" id="autoCard">
+          <strong>当前状态：中等精力</strong>
+          <p>系统将优先推荐 25 分钟左右的平衡任务。</p>
+        </div>
+        <button class="primary-btn full page-next" id="enterDashboardBtn">进入今日任务</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js?v=focus-final"></script>
+</body>
+</html>

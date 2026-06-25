@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowState｜今日任务</title>
+  <link rel="stylesheet" href="styles.css?v=focus-final" />
+</head>
+<body data-page="dashboard">
+  <div class="noise"></div>
+  <header class="topbar">
+    <div class="brand" aria-label="FlowState">
+      <span class="brand-mark">F</span>
+      <div>
+        <strong>FlowState</strong>
+        <small>动态专注管理系统</small>
+      </div>
+    </div>
+    <nav class="flow-steps" aria-label="当前流程">
+      <span>状态进入</span>
+      <span class="active">今日任务</span>
+      <span>专注中</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="dashboard page-card">
+      <div class="dashboard-head">
+        <div>
+          <span class="section-label">Step 03 · Smart Task Matching</span>
+          <h1 class="page-title">今日智能匹配</h1>
+          <p class="muted">任务会根据当前精力值排序，灵感池任务会标注“来自你的灵感池”。</p>
+        </div>
+        <div class="current-energy" id="currentEnergyBadge">当前：中等精力</div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel task-panel">
+          <h3>1. 推荐任务</h3>
+          <div class="task-list" id="taskList"></div>
+        </section>
+
+        <section class="panel pool-panel">
+          <h3>2. 灵感池</h3>
+          <p class="muted">随手输入想法即可，不需要日期，也不需要预计时长。</p>
+          <textarea id="ideaInput" placeholder="例如：我想做一个简单的小网页 / 我想看一部纪录片 / 整理错题"></textarea>
+          <div class="pool-actions">
+            <div class="energy-mini" id="ideaEnergyPreview">预计：中等精力</div>
+            <button class="primary-btn small" id="saveIdeaBtn">投入灵感池</button>
+          </div>
+          <div class="idea-stack" id="ideaStack"></div>
+        </section>
+
+        <section class="panel setup-panel">
+          <h3>3. 专注设置</h3>
+          <div class="selected-task" id="selectedTaskBox"></div>
+          <label class="duration-label" for="durationInput">Focus Duration</label>
+          <div class="duration-control">
+            <button id="minusDuration">−</button>
+            <input id="durationInput" type="number" min="1" max="90" step="1" value="25" />
+            <button id="plusDuration">＋</button>
+          </div>
+          <div class="quick-durations">
+            <button data-min="1">1 min 演示</button>
+            <button data-min="25" class="active">25 min</button>
+            <button data-min="45">45 min</button>
+          </div>
+          <button class="primary-btn full" id="startFocusBtn">Start Focus</button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=focus-final"></script>
+</body>
+</html>
